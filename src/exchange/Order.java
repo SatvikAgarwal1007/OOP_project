@@ -10,7 +10,7 @@ public abstract class Order {
     private int remaining;
     private final long timestamp;
 
-    public order(String traderId, Side side, int quantity) {
+    public Order(String traderId, Side side, int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
@@ -46,5 +46,11 @@ public abstract class Order {
         return remaining == 0;
     }
 
-    
+    public void fill(int qty) {
+        if (qty <= 0 || qty > remaining) {
+            throw new IllegalArgumentException("Invalid fill quantity");
+        }
+        remaining -= qty;
+    }
+    public abstract String getType();
 }
